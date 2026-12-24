@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REKAPAN TOKO OCHY</title>
+  <!-- Ikon Home Screen iPhone -->
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-ochy.PNG">
+  <link rel="icon" type="image/png" href="logo-ochy.PNG">
+  <meta name="apple-mobile-web-app-title" content="Rekapan Ochy">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#2d6a8e">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Preconnect & Preload for zero-blocking render) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome 6 Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      /* Mediterranean / Coastal Garden Palette */
+      --travertine: #B5AC8F;
+      --travertine-light: #cfc8b2;
+      --travertine-dark: #7a725a;
+      --astral-spirit: #91C1E8;
+      --cendre-blue: #397EA7;
+      --cendre-dark: #2a6183;
+      --deathworld-forest: #576630;
+      --deathworld-dark: #37421d;
+      --cherries-jubilee: #A12252;
+      --cherries-dark: #7d183e;
+
+      /* Crisp Neutral Surfaces */
+      --cream-bg: #FAF8F3;
+      --box-cream: #F3EFE6;
+      --text-main: #234963;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a, button, input, select {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, a, span, li, label, div {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Protect Font Awesome 6 icon fonts */
+    i,
+    [class*="fa-"],
+    .fa, .fas, .far, .fab, .fal, .fad {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "Font Awesome 5 Free", "Font Awesome 5 Brands" !important;
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 12px 28px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Subtle Tropical Corner Sway */
+    @keyframes swayPalm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .animate-palm-left {
+      transform-origin: top left;
+      animation: swayPalm 6s ease-in-out infinite;
+    }
+
+    .animate-palm-right {
+      transform-origin: top right;
+      animation: swayPalm 6.5s ease-in-out infinite reverse;
+    }
+
+    /* Main Storefront Container with Cendre Blue Vertical Stripes */
+    .storefront-container {
+      width: 100%;
+      max-width: 430px;
+      box-sizing: border-box;
+      border: 6px solid var(--cendre-dark);
+      border-radius: 36px;
+      box-shadow:
+        0 10px 26px rgba(42, 97, 131, 0.24),
+        inset 0 0 0 2px rgba(250, 248, 243, 0.22);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cendre-blue) 0px,
+        var(--cendre-blue) 5px,
+        var(--cendre-dark) 5px,
+        var(--cendre-dark) 10px
+      );
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Top Signboard Area */
+    .top-header-area {
+      padding: 18px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .wooden-sign {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, var(--cherries-jubilee) 0%, var(--cherries-dark) 100%);
+      border: 3px solid #5c102d;
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow:
+        0 6px 16px rgba(125, 24, 62, 0.28),
+        inset 0 2px 3px rgba(255, 225, 236, 0.25);
+    }
+
+    .wooden-sign-inner {
+      border: 1.8px dashed var(--travertine-light);
+      border-radius: 999px;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .sign-title {
+      font-weight: 700;
+      font-size: clamp(1.05rem, 3.8vw, 1.32rem);
+      white-space: nowrap;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 0 #5c102d;
+      margin: 0;
+    }
+
+    /* Unified Cream Card Shell */
+    .folder-area {
+      padding: 8px 16px 10px;
+      width: 100%;
+    }
+
+    .unified-card-shell {
+      width: 100%;
+      background-color: var(--cream-bg);
+      border: 2.5px solid var(--travertine);
+      border-radius: 26px;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(42, 97, 131, 0.14);
+    }
+
+    .unified-card-inner {
+      border: 1.8px dashed var(--travertine);
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--cream-bg);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    /* Navigation Bar */
+    .symmetrical-tab-bar {
+      width: 100%;
+      background-color: var(--cream-bg);
+      border-bottom: 1.8px dashed var(--travertine);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 auto;
+      font-weight: 600;
+      font-size: 1.06rem;
+      color: var(--cendre-blue);
+      background: transparent;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 420px) {
+      .tab-btn {
+        font-size: 0.96rem;
+        padding: 5px 10px;
+      }
+    }
+
+    .tab-btn:hover {
+      color: var(--cendre-dark);
+      background-color: rgba(145, 193, 232, 0.22);
+    }
+
+    .tab-btn.active {
+      color: var(--deathworld-forest);
+      background-color: rgba(181, 172, 143, 0.26);
+      border-color: rgba(181, 172, 143, 0.72);
+    }
+
+    .download-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background-color: transparent;
+      border: 1.5px solid transparent;
+      color: var(--cendre-blue);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 0.95rem;
+    }
+
+    .download-nav-btn:hover {
+      color: var(--cendre-dark);
+      background-color: rgba(145, 193, 232, 0.22);
+    }
+
+    /* Tab Panel Container */
+    .tab-panel {
+      width: 100%;
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .tab-panel.hidden {
+      display: none !important;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      margin: 0 -16px 12px;
+      min-height: 46px;
+      border-bottom: 1.8px dashed var(--travertine);
+      width: calc(100% + 32px);
+    }
+
+    .section-header.sub-header {
+      border-top: 1.8px dashed var(--travertine);
+      margin-top: 12px;
+    }
+
+    .sage-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      padding: 0;
+      line-height: 1;
+      border-radius: 50%;
+      background-color: #dbe4d4;
+      color: #3d4d35;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 1.5px solid #9eb092;
+      box-shadow: 0 2px 6px rgba(61, 77, 53, 0.14);
+    }
+
+    .sage-badge i,
+    .sage-badge svg {
+      display: block;
+      flex-shrink: 0;
+      line-height: 1;
+      margin: 0;
+      transform: translateY(0.5px);
+    }
+
+    .round-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .round-action-btn i,
+    .round-action-btn svg {
+      display: block;
+      flex-shrink: 0;
+      line-height: 1;
+      margin: 0;
+      transform: translateY(0.5px);
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--cendre-dark);
+      line-height: 1.1;
+    }
+
+    /* Cream Card Box */
+    .cream-text-box {
+      width: 100%;
+      background-color: var(--box-cream);
+      border: 1.5px solid var(--travertine);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(181, 172, 143, 0.24);
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Form Controls */
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cendre-dark);
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .form-input {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 38px;
+      display: block;
+      background-color: #FAF8F3;
+      border: 1.5px solid var(--travertine);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 35px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    select.form-input {
+      padding-right: 28px;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232a6183' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-color: #FAF8F3;
+      cursor: pointer;
+    }
+
+    select.form-input.is-placeholder {
+      color: #8f8872;
+    }
+
+    select.form-input option {
+      color: #234963;
+    }
+
+    select.form-input option[value=""] {
+      color: #8f8872;
+    }
+
+    .form-input:focus {
+      border-color: var(--cendre-blue);
+      box-shadow: 0 0 0 2px rgba(57, 126, 167, 0.14);
+      background-color: #ffffff;
+    }
+
+    .form-input::placeholder {
+      color: var(--travertine-dark);
+      opacity: 0.7;
+    }
+
+    .form-input.profit-display {
+      background-color: #FAF8F3;
+      border-color: var(--travertine);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .form-input.profit-negative {
+      background-color: #fff2f6;
+      border-color: var(--cherries-jubilee);
+      color: var(--cherries-dark);
+    }
+
+    /* iOS Safari-safe Date Picker Overlay */
+    .date-picker-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .date-display-input {
+      width: 100%;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .date-native-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .date-picker-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cendre-blue);
+      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    /* Search Pill Bar in Riwayat */
+    .search-pill-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      margin-bottom: 10px;
+      background-color: var(--box-cream);
+      border: 1.5px solid var(--travertine);
+      border-radius: 999px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-pill-box:focus-within {
+      border-color: var(--cendre-blue);
+      box-shadow: 0 0 0 2px rgba(57, 126, 167, 0.14);
+    }
+
+    .search-pill-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-main);
+      padding: 0;
+      margin: 0;
+    }
+
+    .search-pill-input::placeholder {
+      color: var(--travertine-dark);
+      opacity: 0.78;
+    }
+
+    .search-clear-btn {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(181, 172, 143, 0.35);
+      color: var(--cendre-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .search-clear-btn.hidden {
+      display: none;
+    }
+
+    /* Split Action Buttons */
+    .split-btn {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      height: 41px;
+      border: 2px solid var(--cendre-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--cream-bg);
+      transition: transform 0.16s ease, filter 0.16s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .split-btn:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      filter: brightness(1.04);
+    }
+
+    .split-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .split-btn-icon {
+      width: 42px;
+      min-width: 42px;
+      background-color: #FAF8F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1.5px dashed var(--travertine);
+      font-size: 1.05rem;
+    }
+
+    .split-btn-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      letter-spacing: 0.2px;
+      position: relative;
+    }
+
+    .split-btn-label::after {
+      content: '';
+      position: absolute;
+      inset: 2.5px;
+      border: 1px dashed rgba(250, 248, 243, 0.48);
+      border-radius: 0 6px 6px 0;
+      pointer-events: none;
+    }
+
+    .btn-forest {
+      border-color: var(--deathworld-dark);
+      box-shadow: 0 4px 12px rgba(87, 102, 48, 0.24);
+    }
+    .btn-forest .split-btn-icon { color: var(--deathworld-forest); }
+    .btn-forest .split-btn-label { background-color: var(--deathworld-forest); }
+
+    .btn-cherry {
+      border-color: var(--cherries-dark);
+      box-shadow: 0 4px 12px rgba(161, 34, 82, 0.24);
+    }
+    .btn-cherry .split-btn-icon { color: var(--cherries-jubilee); }
+    .btn-cherry .split-btn-label { background-color: var(--cherries-jubilee); }
+
+    /* Order History Card */
+    .order-item-card {
+      background-color: #ffffff;
+      border: 1.5px solid var(--travertine);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 3px 10px rgba(181, 172, 143, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+
+    /* Interactive Status Badges */
+    .status-badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .status-badge-btn:hover { filter: brightness(0.95); }
+    .status-badge-btn:active { transform: scale(0.96); }
+
+    .badge-garansi-aktif {
+      background-color: #eef4ea;
+      color: var(--deathworld-forest);
+      border-color: var(--deathworld-forest);
+    }
+
+    .badge-garansi-hangus {
+      background-color: #fff2f6;
+      color: var(--cherries-jubilee);
+      border-color: var(--cherries-jubilee);
+    }
+
+    .badge-renewal-none {
+      background-color: var(--box-cream);
+      color: var(--travertine-dark);
+      border-color: var(--travertine);
+    }
+
+    .badge-renewal-ada {
+      background-color: #eaf3fa;
+      color: var(--cendre-blue);
+      border-color: var(--cendre-blue);
+    }
+
+    .renewal-ics-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--cendre-blue);
+      background-color: #eaf3fa;
+      color: var(--cendre-dark);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .renewal-ics-btn:hover { filter: brightness(0.96); }
+    .renewal-ics-btn:active { transform: scale(0.96); }
+
+    /* Stat Card in Rekapan */
+    .stat-card {
+      background-color: var(--box-cream);
+      border: 1.5px solid var(--travertine);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 3px 10px rgba(181, 172, 143, 0.22);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--travertine-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-value {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--cendre-dark);
+      line-height: 1.2;
+    }
+
+    /* Period Filter Bar in Rekapan */
+    .date-filter-box {
+      background-color: var(--box-cream);
+      border: 1.5px solid var(--travertine);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .date-filter-reset-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--travertine);
+      background-color: #FAF8F3;
+      color: var(--cendre-dark);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .date-filter-reset-btn:hover {
+      background-color: rgba(145, 193, 232, 0.22);
+      border-color: var(--cendre-blue);
+    }
+
+    .rekapan-sub-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #234963;
+      margin: 4px 0 6px 2px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--deathworld-forest);
+      color: #ffffff;
+      border: 2px solid var(--deathworld-dark);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(35, 73, 99, 0.28);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-notification.error {
+      background-color: var(--cherries-jubilee);
+      border-color: var(--cherries-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Tropical Palm Leaves in Background Corners -->
+  <div class="fixed top-0 left-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-left" aria-hidden="true">
+    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
+      <path d="M-10 -10 C45 10, 95 45, 145 110 C95 85, 55 70, 5 65 C35 45, 25 20, -10 -10 Z" fill="#576630" />
+      <path d="M-15 15 C30 40, 65 80, 95 145 C55 110, 25 85, -15 75 Z" fill="#6f823f" />
+    </svg>
+  </div>
+  <div class="fixed top-0 right-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-right" aria-hidden="true">
+    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
+      <path d="M190 -10 C135 10, 85 45, 35 110 C85 85, 125 70, 175 65 C145 45, 155 20, 190 -10 Z" fill="#576630" />
+      <path d="M195 15 C150 40, 115 80, 85 145 C125 110, 155 85, 195 75 Z" fill="#6f823f" />
+    </svg>
+  </div>
+
+  <!-- MAIN STOREFRONT CONTAINER -->
+  <main class="storefront-container">
+    <!-- Top Cherries Jubilee Plaque ("REKAPAN TOKO OCHY") -->
+    <header class="top-header-area">
+      <div class="wooden-sign">
+        <div class="wooden-sign-inner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF8F3" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="3.8" />
+            <circle cx="12" cy="18.5" r="3.8" />
+            <circle cx="5.5" cy="12" r="3.8" />
+            <circle cx="18.5" cy="12" r="3.8" />
+            <circle cx="12" cy="12" r="2.2" fill="#A12252" />
+          </svg>
+          <h1 class="sign-title">REKAPAN TOKO OCHY</h1>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF8F3" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="3.8" />
+            <circle cx="12" cy="18.5" r="3.8" />
+            <circle cx="5.5" cy="12" r="3.8" />
+            <circle cx="18.5" cy="12" r="3.8" />
+            <circle cx="12" cy="12" r="2.2" fill="#A12252" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- UNIFIED CREAM CARD SECTION -->
+    <section class="folder-area">
+      <div class="unified-card-shell">
+        <div class="unified-card-inner">
+          <!-- Navigation Tab Bar -->
+          <nav class="symmetrical-tab-bar" aria-label="Main navigation tabs">
+            <button type="button" class="tab-btn active" data-tab="input" onclick="switchTab('input')">input</button>
+            <button type="button" class="tab-btn" data-tab="riwayat" onclick="switchTab('riwayat')">riwayat</button>
+            <button type="button" class="tab-btn" data-tab="rekapan" onclick="switchTab('rekapan')">rekapan</button>
+          </nav>
+
+          <!-- TAB 1: INPUT ORDERAN BARU -->
+          <div id="tab-input" class="tab-panel">
+            <div class="section-header">
+              <span class="sage-badge"><i class="fa-solid fa-pen-to-square text-[10px]"></i></span>
+              <span class="section-title">Input Orderan Baru</span>
+            </div>
+
+            <form id="orderForm" class="cream-text-box w-full flex flex-col gap-2.5" onsubmit="handleSaveOrder(event)">
+              <!-- 1. Tanggal (iOS-safe overlay showing long English format) -->
+              <div class="w-full min-w-0">
+                <label for="inputTanggal" class="form-label">Tanggal</label>
+                <div class="date-picker-wrap">
+                  <input
+                    id="inputTanggalDisplay"
+                    type="text"
+                    class="form-input date-display-input"
+                    placeholder="24 December 2026"
+                    readonly
+                    tabindex="-1"
+                  />
+                  <input
+                    id="inputTanggal"
+                    type="date"
+                    class="date-native-overlay"
+                    onchange="updateDateDisplay()"
+                    oninput="updateDateDisplay()"
+                    required
+                    aria-label="Pilih Tanggal"
+                  />
+                  <i class="fa-regular fa-calendar date-picker-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- 2. Nama Customer -->
+              <div class="w-full min-w-0">
+                <label for="inputNama" class="form-label">Nama Customer</label>
+                <input
+                  id="inputNama"
+                  type="text"
+                  class="form-input"
+                  placeholder="Contoh: Ochy"
+                  required
+                />
+              </div>
+
+              <!-- 3. Nomor HP Customer -->
+              <div class="w-full min-w-0">
+                <label for="inputNoHp" class="form-label">Nomor HP Customer</label>
+                <input
+                  id="inputNoHp"
+                  type="tel"
+                  class="form-input"
+                  placeholder="Contoh: 081234567890"
+                  required
+                />
+              </div>
+
+              <!-- 4. Aplikasi, Plan & Durasi (3 equal columns) -->
+              <div class="grid grid-cols-3 gap-2 w-full">
+                <div class="w-full min-w-0">
+                  <label for="inputAplikasi" class="form-label">Aplikasi</label>
+                  <select
+                    id="inputAplikasi"
+                    class="form-input !pl-2 !pr-6 !text-[0.78rem] is-placeholder"
+                    onchange="updateSelectPlaceholderColor(this)"
+                    required
+                  >
+                    <option value="">Pilih...</option>
+                    <option value="Netflix">Netflix</option>
+                    <option value="Disney+">Disney+</option>
+                    <option value="WeTV">WeTV</option>
+                    <option value="Viu">Viu</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="Spotify">Spotify</option>
+                    <option value="Prime Video">Prime Video</option>
+                    <option value="iQIYI">iQIYI</option>
+                    <option value="Vidio">Vidio</option>
+                    <option value="Vidio Platinum">Vidio Platinum</option>
+                    <option value="Drama Box">Drama Box</option>
+                    <option value="CapCut">CapCut</option>
+                    <option value="Canva">Canva</option>
+                    <option value="VSCO">VSCO</option>
+                    <option value="PicsArt">PicsArt</option>
+                    <option value="Wink">Wink</option>
+                    <option value="Meitu">Meitu</option>
+                    <option value="OldRoll">OldRoll</option>
+                    <option value="Dazz Cam">Dazz Cam</option>
+                    <option value="Ibis Paint X">Ibis Paint X</option>
+                    <option value="Quillbot">Quillbot</option>
+                    <option value="ChatGPT">ChatGPT</option>
+                    <option value="Grammarly">Grammarly</option>
+                    <option value="Claude">Claude</option>
+                    <option value="Gemini">Gemini</option>
+                  </select>
+                </div>
+                <div class="w-full min-w-0">
+                  <label for="inputPlan" class="form-label">Plan</label>
+                  <select
+                    id="inputPlan"
+                    class="form-input !pl-2 !pr-6 !text-[0.78rem] is-placeholder"
+                    onchange="updateSelectPlaceholderColor(this)"
+                  >
+                    <option value="">Pilih...</option>
+                    <optgroup label="Sharing">
+                      <option value="Sharing">Sharing</option>
+                      <option value="Sharing 1P1U">Sharing 1P1U</option>
+                      <option value="Sharing 1P2U">Sharing 1P2U</option>
+                      <option value="Sharing 2U">Sharing 2U</option>
+                      <option value="Sharing 3U">Sharing 3U</option>
+                      <option value="Sharing 4U">Sharing 4U</option>
+                      <option value="Sharing 5U">Sharing 5U</option>
+                      <option value="Sharing 6U">Sharing 6U</option>
+                      <option value="Sharing 8U">Sharing 8U</option>
+                      <option value="Sharing Premium">Sharing Premium</option>
+                      <option value="Sharing Biasa">Sharing Biasa</option>
+                      <option value="Sharing Antilimit">Sharing Antilimit</option>
+                      <option value="Sharing Standard">Sharing Standard</option>
+                      <option value="Sharing 2U Mobile Only">Sharing 2U Mobile Only</option>
+                      <option value="Sharing 2U TV Only">Sharing 2U TV Only</option>
+                      <option value="Sharing 2U All Device">Sharing 2U All Device</option>
+                      <option value="Sharing Pro">Sharing Pro</option>
+                      <option value="Sharing Plus">Sharing Plus</option>
+                      <option value="Sharing Go">Sharing Go</option>
+                    </optgroup>
+                    <optgroup label="Lainnya">
+                      <option value="Single Screen">Single Screen</option>
+                      <option value="Semi Private">Semi Private</option>
+                      <option value="Family Plan">Family Plan</option>
+                      <option value="Individual Plan">Individual Plan</option>
+                      <option value="Mix Plan">Mix Plan</option>
+                      <option value="Member">Member</option>
+                      <option value="Designer">Designer</option>
+                      <option value="Pro">Pro</option>
+                      <option value="Plus">Plus</option>
+                      <option value="VIP">VIP</option>
+                      <option value="VIP+">VIP+</option>
+                    </optgroup>
+                    <optgroup label="Private">
+                      <option value="Private">Private</option>
+                      <option value="Private Basic">Private Basic</option>
+                      <option value="Private Premium">Private Premium</option>
+                      <option value="Private Standard">Private Standard</option>
+                      <option value="Private Mobile Only">Private Mobile Only</option>
+                      <option value="Private TV Only">Private TV Only</option>
+                      <option value="Private All Device">Private All Device</option>
+                      <option value="Private Go">Private Go</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="w-full min-w-0">
+                  <label for="inputDurasi" class="form-label">Durasi</label>
+                  <select
+                    id="inputDurasi"
+                    class="form-input !pl-2 !pr-6 !text-[0.78rem] is-placeholder"
+                    onchange="updateSelectPlaceholderColor(this)"
+                  >
+                    <option value="">Pilih...</option>
+                    <option value="1 Hari">1 Hari</option>
+                    <option value="2 Hari">2 Hari</option>
+                    <option value="3 Hari">3 Hari</option>
+                    <option value="4 Hari">4 Hari</option>
+                    <option value="5 Hari">5 Hari</option>
+                    <option value="6 Hari">6 Hari</option>
+                    <option value="7 Hari">7 Hari</option>
+                    <option value="14 Hari">14 Hari</option>
+                    <option value="1 Bulan">1 Bulan</option>
+                    <option value="2 Bulan">2 Bulan</option>
+                    <option value="3 Bulan">3 Bulan</option>
+                    <option value="4 Bulan">4 Bulan</option>
+                    <option value="5 Bulan">5 Bulan</option>
+                    <option value="6 Bulan">6 Bulan</option>
+                    <option value="1 Tahun">1 Tahun</option>
+                    <option value="Lifetime">Lifetime</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 5. Harga Jual & Modal -->
+              <div class="grid grid-cols-2 gap-2.5 w-full">
+                <div class="w-full min-w-0">
+                  <label for="inputHargaJual" class="form-label">Harga Jual (Rp)</label>
+                  <input
+                    id="inputHargaJual"
+                    type="number"
+                    min="0"
+                    step="any"
+                    class="form-input"
+                    placeholder="0"
+                    oninput="calculateProfit()"
+                    required
+                  />
+                </div>
+                <div class="w-full min-w-0">
+                  <label for="inputModal" class="form-label">Modal (Rp)</label>
+                  <input
+                    id="inputModal"
+                    type="number"
+                    min="0"
+                    step="any"
+                    class="form-input"
+                    placeholder="0"
+                    oninput="calculateProfit()"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- 6. Profit (Plain styling) -->
+              <div class="w-full min-w-0">
+                <label for="inputProfit" class="form-label">Profit</label>
+                <input
+                  id="inputProfit"
+                  type="text"
+                  class="form-input profit-display"
+                  value="Rp0"
+                  readonly
+                  tabindex="-1"
+                />
+              </div>
+
+              <!-- 7. Status Garansi & Status Renewal -->
+              <div class="grid grid-cols-2 gap-2.5 w-full">
+                <div class="w-full min-w-0">
+                  <label for="inputStatusGaransi" class="form-label">Status Garansi</label>
+                  <select id="inputStatusGaransi" class="form-input">
+                    <option value="Aktif" selected>Aktif</option>
+                    <option value="Tidak Aktif">Tidak Aktif</option>
+                  </select>
+                </div>
+                <div class="w-full min-w-0">
+                  <label for="inputStatusRenewal" class="form-label">Status Renewal</label>
+                  <select id="inputStatusRenewal" class="form-input" onchange="toggleRenewalDateField()">
+                    <option value="Tidak Ada" selected>Tidak Ada</option>
+                    <option value="Ada">Ada</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 8. Conditional Tanggal Renewal -->
+              <div id="renewalDateWrapper" class="w-full min-w-0 hidden">
+                <label for="inputTanggalRenewal" class="form-label">Tanggal Renewal</label>
+                <div class="date-picker-wrap">
+                  <input
+                    id="inputTanggalRenewalDisplay"
+                    type="text"
+                    class="form-input date-display-input"
+                    placeholder="24 January 2027"
+                    readonly
+                    tabindex="-1"
+                  />
+                  <input
+                    id="inputTanggalRenewal"
+                    type="date"
+                    class="date-native-overlay"
+                    onchange="updateRenewalDateDisplay()"
+                    oninput="updateRenewalDateDisplay()"
+                    aria-label="Pilih Tanggal Renewal"
+                  />
+                  <i class="fa-regular fa-calendar date-picker-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- 9. Simpan Orderan Button -->
+              <button type="submit" class="split-btn btn-forest mt-1.5">
+                <span class="split-btn-icon"><i class="fa-solid fa-floppy-disk"></i></span>
+                <span class="split-btn-label">Simpan Orderan</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- TAB 2: RIWAYAT ORDERAN -->
+          <div id="tab-riwayat" class="tab-panel hidden">
+            <div class="section-header">
+              <span class="sage-badge"><i class="fa-solid fa-clock-rotate-left text-[10px]"></i></span>
+              <span class="section-title">Riwayat Orderan</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-pill-box">
+              <i class="fa-solid fa-magnifying-glass text-[#397EA7] text-xs shrink-0"></i>
+              <input
+                id="riwayatSearchInput"
+                type="text"
+                class="search-pill-input"
+                placeholder="Cari nama, aplikasi, atau nomor..."
+                autocomplete="off"
+                oninput="handleRiwayatSearch(this.value)"
+              />
+              <button
+                id="riwayatSearchClear"
+                type="button"
+                class="search-clear-btn hidden"
+                onclick="clearRiwayatSearch()"
+                aria-label="Hapus pencarian"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div id="riwayatList" class="w-full flex flex-col gap-2.5 max-h-[440px] overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <!-- TAB 3: REKAPAN -->
+          <div id="tab-rekapan" class="tab-panel hidden">
+            <div class="section-header justify-between">
+              <div class="flex items-center gap-2">
+                <span class="sage-badge"><i class="fa-solid fa-calendar-days text-[10px]"></i></span>
+                <span class="section-title">Filter Periode</span>
+              </div>
+              <button
+                type="button"
+                class="date-filter-reset-btn"
+                onclick="resetRekapanDateFilter()"
+              >
+                Reset / Semua
+              </button>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="date-filter-box">
+              <div class="grid grid-cols-2 gap-2.5 w-full min-w-0">
+                <div class="min-w-0 overflow-hidden">
+                  <label for="filterStartDate" class="form-label">Dari Tanggal</label>
+                  <input
+                    id="filterStartDate"
+                    type="date"
+                    class="form-input w-full max-w-full min-w-0 box-border px-2 py-2 text-[12px]"
+                    style="-webkit-appearance: none; appearance: none; display: block;"
+                    onchange="renderRekapan()"
+                    oninput="renderRekapan()"
+                    aria-label="Dari Tanggal"
+                  />
+                </div>
+                <div class="min-w-0 overflow-hidden">
+                  <label for="filterEndDate" class="form-label">Sampai Tanggal</label>
+                  <input
+                    id="filterEndDate"
+                    type="date"
+                    class="form-input w-full max-w-full min-w-0 box-border px-2 py-2 text-[12px]"
+                    style="-webkit-appearance: none; appearance: none; display: block;"
+                    onchange="renderRekapan()"
+                    oninput="renderRekapan()"
+                    aria-label="Sampai Tanggal"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 1: REKAPAN KEUANGAN -->
+            <div class="section-header sub-header">
+              <span class="sage-badge"><i class="fa-solid fa-wallet text-[10px]"></i></span>
+              <span class="section-title">Rekapan Keuangan</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 w-full mb-2">
+              <div class="stat-card col-span-2" style="background-color:#eef3e5; border-color:#4f6328;">
+                <span class="stat-label" style="color:#4f6328;">PROFIT</span>
+                <span id="statTotalProfit" class="stat-value" style="color:#4f6328; font-size:1.32rem;">Rp0</span>
+              </div>
+              <div class="stat-card" style="background-color:#eff6fa; border-color:#2d6a8e;">
+                <span class="stat-label" style="color:#2d6a8e;">OMZET</span>
+                <span id="statTotalOmzet" class="stat-value" style="color:#2d6a8e;">Rp0</span>
+              </div>
+              <div class="stat-card" style="background-color:#fdf2f5; border-color:#8c1d40;">
+                <span class="stat-label" style="color:#8c1d40;">MODAL</span>
+                <span id="statTotalModal" class="stat-value" style="color:#8c1d40;">Rp0</span>
+              </div>
+            </div>
+
+            <!-- SECTION 2: REKAPAN PEMBELIAN -->
+            <div class="section-header sub-header">
+              <span class="sage-badge"><i class="fa-solid fa-bag-shopping text-[10px]"></i></span>
+              <span class="section-title">Rekapan Pembelian</span>
+            </div>
+
+            <div class="flex flex-col gap-2 w-full mb-3">
+              <!-- Total Orderan (no period badge inside) -->
+              <div class="stat-card">
+                <span class="stat-label">TOTAL ORDERAN</span>
+                <span id="statTotalOrder" class="stat-value">0 Order</span>
+              </div>
+
+              <!-- Status Orderan -->
+              <div>
+                <div class="rekapan-sub-label">Status Orderan</div>
+                <div class="grid grid-cols-2 gap-2.5 w-full">
+                  <div class="stat-card" style="background-color:#eef4ea; border-color:#576630;">
+                    <span class="stat-label" style="color:#37421d;">AKTIF</span>
+                    <span id="statAktif" class="stat-value" style="color:#4f6328;">0</span>
+                  </div>
+                  <div class="stat-card" style="background-color:#fff2f6; border-color:#A12252;">
+                    <span class="stat-label" style="color:#7d183e;">TIDAK AKTIF</span>
+                    <span id="statTidakAktif" class="stat-value" style="color:#8c1d40;">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Garansi -->
+              <div>
+                <div class="rekapan-sub-label">Status Garansi</div>
+                <div class="grid grid-cols-2 gap-2.5 w-full">
+                  <div class="stat-card" style="background-color:#eef4ea; border-color:#576630;">
+                    <span class="stat-label" style="color:#37421d;">AKTIF</span>
+                    <span id="statGaransiAktif" class="stat-value" style="color:#4f6328;">0</span>
+                  </div>
+                  <div class="stat-card" style="background-color:#fff2f6; border-color:#A12252;">
+                    <span class="stat-label" style="color:#7d183e;">HANGUS</span>
+                    <span id="statGaransiHangus" class="stat-value" style="color:#8c1d40;">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Renewal -->
+              <div>
+                <div class="rekapan-sub-label">Status Renewal</div>
+                <div class="grid grid-cols-2 gap-2.5 w-full">
+                  <div class="stat-card" style="background-color:#eaf3fa; border-color:#397EA7;">
+                    <span class="stat-label" style="color:#2a6183;">ADA</span>
+                    <span id="statAdaRenewal" class="stat-value" style="color:#2d6a8e;">0</span>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-label">TIDAK ADA</span>
+                    <span id="statTidakRenewal" class="stat-value" style="color:#7a725a;">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="downloadCSV()" class="split-btn btn-cherry">
+              <span class="split-btn-icon"><i class="fa-solid fa-download"></i></span>
+              <span class="split-btn-label">Unduh Rekapan CSV</span>
+            </button>
+
+            <!-- Daftar Renewal -->
+            <div class="section-header sub-header">
+              <span class="sage-badge"><i class="fa-solid fa-rotate text-[10px]"></i></span>
+              <span class="section-title">Daftar Renewal</span>
+            </div>
+
+            <div id="daftarRenewalList" class="w-full flex flex-col gap-2.5 max-h-[300px] overflow-y-auto pr-0.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs font-semibold text-[#FAF8F3]/95 tracking-wide px-4 pt-3 pb-4 mt-1 mb-0 select-none">
+      &copy; 2026 Toko Ochy
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Orderan berhasil disimpan!</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rekapan_toko_ochy_orders_v1';
+    let orders = [];
+    let riwayatSearchQuery = '';
+    let toastTimer = null;
+
+    function updateSelectPlaceholderColor(selectEl) {
+      if (!selectEl) return;
+      selectEl.classList.toggle('is-placeholder', !selectEl.value);
+    }
+
+    function syncAllSelectPlaceholderColors() {
+      ['inputAplikasi', 'inputPlan', 'inputDurasi'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) updateSelectPlaceholderColor(el);
+      });
+    }
+
+    function resetRekapanDateFilter() {
+      const startInput = document.getElementById('filterStartDate');
+      const endInput = document.getElementById('filterEndDate');
+      if (startInput) startInput.value = '';
+      if (endInput) endInput.value = '';
+      renderRekapan();
+    }
+
+    function filterOrdersByDateRange(list, startDate, endDate) {
+      if (!startDate && !endDate) return list;
+      return list.filter((it) => {
+        const orderDate = it.tanggal || '';
+        if (!orderDate) return false;
+        if (startDate && orderDate < startDate) return false;
+        if (endDate && orderDate > endDate) return false;
+        return true;
+      });
+    }
+
+    function loadOrders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        orders = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(orders)) orders = [];
+      } catch (e) {
+        orders = [];
+      }
+    }
+
+    function persistOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function formatRupiah(num) {
+      const value = Number(num) || 0;
+      const prefix = value < 0 ? '-Rp' : 'Rp';
+      return prefix + Math.abs(value).toLocaleString('id-ID');
+    }
+
+    function normalizeWaNumber(raw) {
+      let digits = String(raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('08')) {
+        digits = '628' + digits.slice(2);
+      } else if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      return digits;
+    }
+
+    function buildWaLink(rawPhone) {
+      const normalized = normalizeWaNumber(rawPhone);
+      return normalized ? 'https://wa.me/' + normalized : '';
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = String(isoDate).split('-');
+      if (parts.length !== 3) return isoDate;
+      const year = parseInt(parts[0], 10);
+      const monthIndex = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      if (isNaN(year) || isNaN(day) || monthIndex < 0 || monthIndex > 11) {
+        return isoDate;
+      }
+      return `${day} ${months[monthIndex]} ${year}`;
+    }
+
+    function setTodayDate() {
+      const dateInput = document.getElementById('inputTanggal');
+      if (!dateInput) return;
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+      updateDateDisplay();
+    }
+
+    function updateDateDisplay() {
+      const dateInput = document.getElementById('inputTanggal');
+      const displayInput = document.getElementById('inputTanggalDisplay');
+      if (!dateInput || !displayInput) return;
+      displayInput.value = formatDisplayDate(dateInput.value);
+    }
+
+    function addDaysToIsoDate(isoDate, daysToAdd) {
+      if (!isoDate) return '';
+      const parts = String(isoDate).split('-');
+      if (parts.length !== 3) return '';
+      const d = new Date(
+        parseInt(parts[0], 10),
+        parseInt(parts[1], 10) - 1,
+        parseInt(parts[2], 10)
+      );
+      if (isNaN(d.getTime())) return '';
+      d.setDate(d.getDate() + daysToAdd);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function updateRenewalDateDisplay() {
+      const dateInput = document.getElementById('inputTanggalRenewal');
+      const displayInput = document.getElementById('inputTanggalRenewalDisplay');
+      if (!dateInput || !displayInput) return;
+      displayInput.value = formatDisplayDate(dateInput.value);
+    }
+
+    function toggleRenewalDateField() {
+      const statusEl = document.getElementById('inputStatusRenewal');
+      const wrapper = document.getElementById('renewalDateWrapper');
+      const renewalInput = document.getElementById('inputTanggalRenewal');
+      const orderDateInput = document.getElementById('inputTanggal');
+      if (!statusEl || !wrapper || !renewalInput) return;
+
+      const isAda = statusEl.value === 'Ada';
+      wrapper.classList.toggle('hidden', !isAda);
+
+      if (isAda) {
+        if (!renewalInput.value) {
+          renewalInput.value = addDaysToIsoDate(orderDateInput ? orderDateInput.value : '', 30);
+        }
+        updateRenewalDateDisplay();
+      } else {
+        renewalInput.value = '';
+        updateRenewalDateDisplay();
+      }
+    }
+
+    function calculateProfit() {
+      const jual = parseFloat(document.getElementById('inputHargaJual').value) || 0;
+      const modal = parseFloat(document.getElementById('inputModal').value) || 0;
+      const profit = jual - modal;
+      const profitInput = document.getElementById('inputProfit');
+      if (!profitInput) return profit;
+
+      profitInput.value = formatRupiah(profit);
+      profitInput.classList.toggle('profit-negative', profit < 0);
+      return profit;
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.toggle('error', isError);
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const targetPanel = document.getElementById('tab-' + tabName);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      if (tabName === 'riwayat') renderRiwayat();
+      if (tabName === 'rekapan') renderRekapan();
+    }
+
+    function handleSaveOrder(event) {
+      event.preventDefault();
+      const tanggal = document.getElementById('inputTanggal').value;
+      const nama = document.getElementById('inputNama').value.trim();
+      const noHp = document.getElementById('inputNoHp').value.trim();
+      const aplikasi = document.getElementById('inputAplikasi').value.trim();
+      const plan = (document.getElementById('inputPlan').value || '').trim();
+      const durasi = (document.getElementById('inputDurasi').value || '').trim();
+      const hargaJual = parseFloat(document.getElementById('inputHargaJual').value) || 0;
+      const modal = parseFloat(document.getElementById('inputModal').value) || 0;
+      const profit = hargaJual - modal;
+      const statusGaransi =
+        document.getElementById('inputStatusGaransi').value === 'Tidak Aktif' ? 'Tidak Aktif' : 'Aktif';
+      const statusRenewal =
+        document.getElementById('inputStatusRenewal').value === 'Ada' ? 'Ada' : 'Tidak Ada';
+      const renewalDateInput = document.getElementById('inputTanggalRenewal');
+      const renewalDate =
+        statusRenewal === 'Ada'
+          ? (renewalDateInput && renewalDateInput.value) || addDaysToIsoDate(tanggal, 30)
+          : '';
+
+      if (!tanggal || !nama || !noHp || !aplikasi) {
+        showToast('Lengkapi semua kolom wajib ya!', true);
+        return;
+      }
+
+      const order = {
+        id: Date.now(),
+        tanggal,
+        nama,
+        noHp,
+        waLink: buildWaLink(noHp),
+        aplikasi,
+        plan,
+        durasi,
+        hargaJual,
+        modal,
+        profit,
+        statusGaransi,
+        statusRenewal,
+        renewalDate
+      };
+
+      orders.unshift(order);
+      persistOrders();
+      renderRiwayat();
+      renderRekapan();
+
+      document.getElementById('orderForm').reset();
+      document.getElementById('inputStatusGaransi').value = 'Aktif';
+      document.getElementById('inputStatusRenewal').value = 'Tidak Ada';
+      syncAllSelectPlaceholderColors();
+      setTodayDate();
+      toggleRenewalDateField();
+      calculateProfit();
+
+      showToast('Orderan berhasil disimpan!');
+    }
+
+    function toggleStatusGaransi(id) {
+      const target = orders.find((item) => item.id === id);
+      if (!target) return;
+      target.statusGaransi =
+        target.statusGaransi === 'Tidak Aktif' || target.statusGaransi === 'Garansi Hangus'
+          ? 'Aktif'
+          : 'Tidak Aktif';
+      persistOrders();
+      renderRiwayat();
+      renderRekapan();
+      showToast(`Status garansi: ${target.statusGaransi}`);
+    }
+
+    function toggleStatusRenewal(id) {
+      const target = orders.find((item) => item.id === id);
+      if (!target) return;
+      target.statusRenewal = target.statusRenewal === 'Ada' ? 'Tidak Ada' : 'Ada';
+      if (target.statusRenewal === 'Ada' && !target.renewalDate) {
+        target.renewalDate = addDaysToIsoDate(target.tanggal, 30);
+      }
+      persistOrders();
+      renderRiwayat();
+      renderRekapan();
+      showToast(`Status renewal: ${target.statusRenewal}`);
+    }
+
+    function escapeIcsText(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function downloadRenewalICS(orderId) {
+      const order = orders.find((item) => item.id === orderId);
+      if (!order) return;
+
+      const renewalIso = order.renewalDate || addDaysToIsoDate(order.tanggal, 30);
+      const parts = String(renewalIso).split('-');
+      if (parts.length !== 3) {
+        showToast('Tanggal renewal tidak valid.', true);
+        return;
+      }
+
+      const compactDate = `${parts[0]}${parts[1]}${parts[2]}`;
+      const dtStart = `${compactDate}T090000`;
+      const dtEnd = `${compactDate}T093000`;
+
+      const now = new Date();
+      const dtStamp =
+        `${now.getUTCFullYear()}` +
+        `${String(now.getUTCMonth() + 1).padStart(2, '0')}` +
+        `${String(now.getUTCDate()).padStart(2, '0')}T` +
+        `${String(now.getUTCHours()).padStart(2, '0')}` +
+        `${String(now.getUTCMinutes()).padStart(2, '0')}` +
+        `${String(now.getUTCSeconds()).padStart(2, '0')}Z`;
+
+      const waHref = order.waLink || buildWaLink(order.noHp);
+      const appDetail = [order.aplikasi, order.plan, order.durasi].filter(Boolean).join(' ');
+      const summary = `Renewal ${appDetail} - ${order.nama} (Toko Ochy)`;
+      const description =
+        `Nama Customer: ${order.nama}\n` +
+        `Aplikasi: ${appDetail}\n` +
+        `Harga Jual: ${formatRupiah(order.hargaJual)}\n` +
+        `Status Garansi: ${order.statusGaransi === 'Tidak Aktif' || order.statusGaransi === 'Garansi Hangus' ? 'Tidak Aktif' : 'Aktif'}\n` +
+        `WhatsApp Follow Up: ${waHref || order.noHp}`;
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Toko Ochy//Rekapan Orderan//ID',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:toko-ochy-renewal-${order.id}@rekapan`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeIcsText(summary)}`,
+        `DESCRIPTION:${escapeIcsText(description)}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText('Besok ' + summary)}`,
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText(summary)}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = String(order.nama || 'customer')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      a.setAttribute('href', url);
+      a.setAttribute('download', `renewal-${safeName || 'order'}-${compactDate}.ics`);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('File kalender (.ics) berhasil dibuat!');
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter((item) => item.id !== id);
+      persistOrders();
+      renderRiwayat();
+      renderRekapan();
+      showToast('Orderan dihapus.');
+    }
+
+    function handleRiwayatSearch(val) {
+      riwayatSearchQuery = (val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('riwayatSearchClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !riwayatSearchQuery);
+      renderRiwayat();
+    }
+
+    function clearRiwayatSearch() {
+      const input = document.getElementById('riwayatSearchInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      handleRiwayatSearch('');
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderOrderCardHtml(it) {
+      const waHref = it.waLink || buildWaLink(it.noHp);
+      const garansiStatus =
+        it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
+          ? 'Tidak Aktif'
+          : 'Aktif';
+      const renewalStatus = it.statusRenewal === 'Ada' ? 'Ada' : 'Tidak Ada';
+      const garansiClass =
+        garansiStatus === 'Tidak Aktif' ? 'badge-garansi-hangus' : 'badge-garansi-aktif';
+      const garansiIcon =
+        garansiStatus === 'Tidak Aktif' ? 'fa-shield-halved' : 'fa-shield';
+      const renewalClass =
+        renewalStatus === 'Ada' ? 'badge-renewal-ada' : 'badge-renewal-none';
+      const renewalDateIso =
+        it.renewalDate || (renewalStatus === 'Ada' ? addDaysToIsoDate(it.tanggal, 30) : '');
+      const renewalDateLabel = renewalDateIso ? formatDisplayDate(renewalDateIso) : '-';
+      const appMeta = [it.aplikasi, it.plan, it.durasi].filter(Boolean).join(' • ');
+
+      return `
+        <div class="order-item-card">
+          <div class="flex items-start justify-between gap-2 border-b border-dashed border-[#B5AC8F] pb-2">
+            <div class="min-w-0">
+              <div class="font-bold text-[#234963] text-[17px] leading-tight truncate">${escapeHtml(it.nama)}</div>
+              <div class="text-[13.5px] text-[#A12252] font-semibold leading-snug mt-0.5">${escapeHtml(appMeta)}</div>
+              <div class="text-[13px] text-[#7a725a] font-medium leading-snug">${escapeHtml(formatDisplayDate(it.tanggal))}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                waHref
+                  ? `<a
+                       href="${escapeHtml(waHref)}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="round-action-btn w-7 h-7 rounded-full bg-[#eef4ea] hover:bg-[#ddebd3] border border-[#576630]/45 text-[#576630] text-sm transition"
+                       title="Chat WhatsApp (${escapeHtml(it.noHp)})"
+                       aria-label="Chat WhatsApp"
+                     >
+                       <i class="fa-brands fa-whatsapp"></i>
+                     </a>`
+                  : ''
+              }
+              <button
+                type="button"
+                onclick="deleteOrder(${it.id})"
+                class="round-action-btn w-7 h-7 rounded-full bg-[#FAF8F3] hover:bg-[#fff0f4] border border-[#A12252]/40 text-[#A12252] text-xs cursor-pointer transition"
+                title="Hapus orderan"
+                aria-label="Hapus orderan"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 py-1">
+            <div class="text-left">
+              <div class="text-xs text-slate-500">Jual</div>
+              <div class="font-bold text-sm text-[#2d6a8e]">${formatRupiah(it.hargaJual)}</div>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-slate-500">Modal</div>
+              <div class="font-bold text-sm text-[#4f6328]">${formatRupiah(it.modal)}</div>
+            </div>
+            <div class="text-left">
+              <div class="text-xs text-slate-500">Profit</div>
+              <div class="font-bold text-sm text-[#8c1d40]">${formatRupiah(it.profit)}</div>
+            </div>
+          </div>
+
+          <div class="status-badge-row pt-0.5">
+            <button
+              type="button"
+              class="status-badge-btn ${garansiClass}"
+              onclick="toggleStatusGaransi(${it.id})"
+              title="Klik untuk ganti status garansi"
+            >
+              <i class="fa-solid ${garansiIcon}"></i>
+              <span>${escapeHtml(garansiStatus)}</span>
+            </button>
+            <button
+              type="button"
+              class="status-badge-btn ${renewalClass}"
+              onclick="toggleStatusRenewal(${it.id})"
+              title="Klik untuk ganti status renewal"
+            >
+              <i class="fa-solid fa-rotate"></i>
+              <span>${escapeHtml(renewalStatus)}</span>
+            </button>
+          </div>
+
+          ${
+            renewalStatus === 'Ada'
+              ? `<div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+                   <span class="text-[13px] font-semibold text-[#2a6183]">
+                     Renewal: <span class="text-[#7a725a]">${escapeHtml(renewalDateLabel)}</span>
+                   </span>
+                   <button
+                     type="button"
+                     class="renewal-ics-btn"
+                     onclick="downloadRenewalICS(${it.id})"
+                     title="Simpan pengingat renewal ke Kalender iPhone (.ics)"
+                   >
+                     <i class="fa-regular fa-calendar-plus"></i>
+                     <span>Set Kalender</span>
+                   </button>
+                 </div>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function renderRiwayat() {
+      const container = document.getElementById('riwayatList');
+      if (!container) return;
+
+      const filtered = riwayatSearchQuery
+        ? orders.filter((it) => {
+            const hay = `${it.nama} ${it.aplikasi} ${it.plan || ''} ${it.durasi || ''} ${it.noHp} ${formatDisplayDate(it.tanggal)}`.toLowerCase();
+            return hay.includes(riwayatSearchQuery);
+          })
+        : orders;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="cream-text-box text-center py-6 text-[#7a725a]">
+            <i class="fa-regular fa-folder-open text-xl mb-1.5 text-[#397EA7] block"></i>
+            ${riwayatSearchQuery ? 'Orderan tidak ditemukan.' : 'Belum ada orderan tersimpan.'}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((it) => renderOrderCardHtml(it)).join('');
+    }
+
+    function renderDaftarRenewal() {
+      const container = document.getElementById('daftarRenewalList');
+      if (!container) return;
+
+      const renewalOrders = orders.filter((it) => it.statusRenewal === 'Ada');
+
+      if (renewalOrders.length === 0) {
+        container.innerHTML = `
+          <div class="cream-text-box text-center py-5 text-[#7a725a]">
+            <i class="fa-solid fa-rotate text-lg mb-1 text-[#397EA7] block opacity-75"></i>
+            Belum ada orderan dengan status renewal.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = renewalOrders.map((it) => renderOrderCardHtml(it)).join('');
+    }
+
+    function renderRekapan() {
+      const startDate = (document.getElementById('filterStartDate')?.value || '').trim();
+      const endDate = (document.getElementById('filterEndDate')?.value || '').trim();
+      const filteredOrders = filterOrdersByDateRange(orders, startDate, endDate);
+      const totalOrder = filteredOrders.length;
+      const totalOmzet = filteredOrders.reduce((sum, it) => sum + (Number(it.hargaJual) || 0), 0);
+      const totalModal = filteredOrders.reduce((sum, it) => sum + (Number(it.modal) || 0), 0);
+      const totalProfit = totalOmzet - totalModal;
+
+      const countAktif = filteredOrders.filter(
+        (it) => it.statusGaransi !== 'Tidak Aktif' && it.statusGaransi !== 'Garansi Hangus'
+      ).length;
+      const countTidakAktif = filteredOrders.filter(
+        (it) => it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
+      ).length;
+      const countAdaRenewal = filteredOrders.filter((it) => it.statusRenewal === 'Ada').length;
+      const countTidakRenewal = totalOrder - countAdaRenewal;
+
+      document.getElementById('statTotalOrder').textContent = `${totalOrder} Order`;
+
+      document.getElementById('statAktif').textContent = String(countAktif);
+      document.getElementById('statTidakAktif').textContent = String(countTidakAktif);
+      document.getElementById('statGaransiAktif').textContent = String(countAktif);
+      document.getElementById('statGaransiHangus').textContent = String(countTidakAktif);
+      document.getElementById('statAdaRenewal').textContent = String(countAdaRenewal);
+      document.getElementById('statTidakRenewal').textContent = String(countTidakRenewal);
+
+      document.getElementById('statTotalOmzet').textContent = formatRupiah(totalOmzet);
+      document.getElementById('statTotalModal').textContent = formatRupiah(totalModal);
+      const profitEl = document.getElementById('statTotalProfit');
+      profitEl.textContent = formatRupiah(totalProfit);
+      profitEl.style.color = '#4f6328';
+
+      renderDaftarRenewal();
+    }
+
+    function downloadCSV() {
+      const rows = [[
+        'Tanggal',
+        'Nama Customer',
+        'Nomor HP',
+        'Link WA',
+        'Aplikasi',
+        'Plan',
+        'Durasi',
+        'Harga Jual',
+        'Modal',
+        'Profit',
+        'Status Garansi',
+        'Status Renewal',
+        'Tanggal Renewal'
+      ]];
+
+      orders.forEach((it) => {
+        const renewalDisplay = it.renewalDate ? formatDisplayDate(it.renewalDate) : '-';
+        const garansiCsv =
+          it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
+            ? 'Tidak Aktif'
+            : 'Aktif';
+        rows.push([
+          `"${String(formatDisplayDate(it.tanggal)).replace(/"/g, '""')}"`,
+          `"${String(it.nama).replace(/"/g, '""')}"`,
+          `"${String(it.noHp).replace(/"/g, '""')}"`,
+          `"${String(it.waLink || buildWaLink(it.noHp)).replace(/"/g, '""')}"`,
+          `"${String(it.aplikasi).replace(/"/g, '""')}"`,
+          `"${String(it.plan || '-').replace(/"/g, '""')}"`,
+          `"${String(it.durasi || '-').replace(/"/g, '""')}"`,
+          it.hargaJual,
+          it.modal,
+          it.profit,
+          `"${String(garansiCsv).replace(/"/g, '""')}"`,
+          `"${String(it.statusRenewal === 'Ada' ? 'Ada' : 'Tidak Ada').replace(/"/g, '""')}"`,
+          `"${String(renewalDisplay).replace(/"/g, '""')}"`
+        ]);
+      });
+
+      const csvContent = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.setAttribute('href', url);
+      a.setAttribute('download', 'rekapan-toko-ochy.csv');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV berhasil diunduh!');
+    }
+
+    // Initialize on load
+    loadOrders();
+    syncAllSelectPlaceholderColors();
+    setTodayDate();
+    toggleRenewalDateField();
+    calculateProfit();
+    renderRiwayat();
+    renderRekapan();
+  </script>
+</body>
+</html>

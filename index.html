@@ -737,6 +737,35 @@
       letter-spacing: 0.2px;
     }
 
+    /* Seller Info Box in Riwayat Card */
+    .seller-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: #FAF8F3;
+      border: 1px dashed var(--travertine);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--cendre-dark);
+    }
+
+    .seller-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #eaf3fa;
+      color: var(--cendre-dark);
+      border: 1px solid var(--cendre-blue);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     /* Toast Notification */
     .toast-notification {
       position: fixed;
@@ -773,7 +802,7 @@
   </style>
 </head>
 <body>
-  <!-- Subtle Tropical Palm Leaves in Background Corners -->
+  <!-- Subtle Tropical Palm Leaves in Background Corners (Desktop Only) -->
   <div class="fixed top-0 left-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-left" aria-hidden="true">
     <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
       <path d="M-10 -10 C45 10, 95 45, 145 110 C95 85, 55 70, 5 65 C35 45, 25 20, -10 -10 Z" fill="#576630" />
@@ -839,7 +868,7 @@
                     id="inputTanggalDisplay"
                     type="text"
                     class="form-input date-display-input"
-                    placeholder="24 December 2026"
+                    placeholder="25 December 2026"
                     readonly
                     tabindex="-1"
                   />
@@ -880,7 +909,29 @@
                 />
               </div>
 
-              <!-- 4. Aplikasi, Plan & Durasi (3 equal columns) -->
+              <!-- 4. Nama Seller & Nomor HP Seller (Reseller / Garansi) -->
+              <div class="grid grid-cols-2 gap-2.5 w-full">
+                <div class="w-full min-w-0">
+                  <label for="inputNamaSeller" class="form-label">Nama Seller</label>
+                  <input
+                    id="inputNamaSeller"
+                    type="text"
+                    class="form-input"
+                    placeholder="Contoh: Supplier A"
+                  />
+                </div>
+                <div class="w-full min-w-0">
+                  <label for="inputNoHpSeller" class="form-label">Nomor HP Seller</label>
+                  <input
+                    id="inputNoHpSeller"
+                    type="tel"
+                    class="form-input"
+                    placeholder="08xxxxxxxxxx"
+                  />
+                </div>
+              </div>
+
+              <!-- 5. Aplikasi, Plan & Durasi (3 equal columns) -->
               <div class="grid grid-cols-3 gap-2 w-full">
                 <div class="w-full min-w-0">
                   <label for="inputAplikasi" class="form-label">Aplikasi</label>
@@ -1000,7 +1051,7 @@
                 </div>
               </div>
 
-              <!-- 5. Harga Jual & Modal -->
+              <!-- 6. Harga Jual & Modal -->
               <div class="grid grid-cols-2 gap-2.5 w-full">
                 <div class="w-full min-w-0">
                   <label for="inputHargaJual" class="form-label">Harga Jual (Rp)</label>
@@ -1030,7 +1081,7 @@
                 </div>
               </div>
 
-              <!-- 6. Profit (Plain styling) -->
+              <!-- Profit Display -->
               <div class="w-full min-w-0">
                 <label for="inputProfit" class="form-label">Profit</label>
                 <input
@@ -1107,7 +1158,7 @@
                 id="riwayatSearchInput"
                 type="text"
                 class="search-pill-input"
-                placeholder="Cari nama, aplikasi, atau nomor..."
+                placeholder="Cari nama, seller, aplikasi, atau nomor..."
                 autocomplete="off"
                 oninput="handleRiwayatSearch(this.value)"
               />
@@ -1526,6 +1577,8 @@
       const tanggal = document.getElementById('inputTanggal').value;
       const nama = document.getElementById('inputNama').value.trim();
       const noHp = document.getElementById('inputNoHp').value.trim();
+      const namaSeller = (document.getElementById('inputNamaSeller').value || '').trim();
+      const noHpSeller = (document.getElementById('inputNoHpSeller').value || '').trim();
       const aplikasi = document.getElementById('inputAplikasi').value.trim();
       const plan = (document.getElementById('inputPlan').value || '').trim();
       const durasi = (document.getElementById('inputDurasi').value || '').trim();
@@ -1553,6 +1606,9 @@
         nama,
         noHp,
         waLink: buildWaLink(noHp),
+        namaSeller,
+        noHpSeller,
+        sellerWaLink: buildWaLink(noHpSeller),
         aplikasi,
         plan,
         durasi,
@@ -1639,11 +1695,13 @@
         `${String(now.getUTCSeconds()).padStart(2, '0')}Z`;
 
       const waHref = order.waLink || buildWaLink(order.noHp);
+      const sellerInfo = [order.namaSeller, order.noHpSeller].filter(Boolean).join(' - ');
       const appDetail = [order.aplikasi, order.plan, order.durasi].filter(Boolean).join(' ');
       const summary = `Renewal ${appDetail} - ${order.nama} (Toko Ochy)`;
       const description =
         `Nama Customer: ${order.nama}\n` +
         `Aplikasi: ${appDetail}\n` +
+        (sellerInfo ? `Seller: ${sellerInfo}\n` : '') +
         `Harga Jual: ${formatRupiah(order.hargaJual)}\n` +
         `Status Garansi: ${order.statusGaransi === 'Tidak Aktif' || order.statusGaransi === 'Garansi Hangus' ? 'Tidak Aktif' : 'Aktif'}\n` +
         `WhatsApp Follow Up: ${waHref || order.noHp}`;
@@ -1726,6 +1784,9 @@
 
     function renderOrderCardHtml(it) {
       const waHref = it.waLink || buildWaLink(it.noHp);
+      const sellerWaHref = it.sellerWaLink || buildWaLink(it.noHpSeller);
+      const hasSeller = Boolean((it.namaSeller && it.namaSeller.trim()) || (it.noHpSeller && it.noHpSeller.trim()));
+
       const orderIsActive = isOrderActiveByDuration(it);
       const orderStatusLabel = orderIsActive ? 'Aktif' : 'Tidak Aktif';
       const orderStatusClass = orderIsActive ? 'badge-garansi-aktif' : 'badge-garansi-hangus';
@@ -1773,8 +1834,8 @@
                        target="_blank"
                        rel="noopener noreferrer"
                        class="round-action-btn w-7 h-7 rounded-full bg-[#eef4ea] hover:bg-[#ddebd3] border border-[#576630]/45 text-[#576630] text-sm transition"
-                       title="Chat WhatsApp (${escapeHtml(it.noHp)})"
-                       aria-label="Chat WhatsApp"
+                       title="Chat WA Customer (${escapeHtml(it.noHp)})"
+                       aria-label="Chat WA Customer"
                      >
                        <i class="fa-brands fa-whatsapp"></i>
                      </a>`
@@ -1791,6 +1852,33 @@
               </button>
             </div>
           </div>
+
+          ${
+            hasSeller
+              ? `<div class="seller-info-row">
+                   <div class="min-w-0 truncate">
+                     <i class="fa-solid fa-store text-[#397EA7] mr-1"></i>
+                     <span class="font-semibold">Seller:</span>
+                     <span>${escapeHtml(it.namaSeller || '-')}</span>
+                     ${it.noHpSeller ? `<span class="text-[#7a725a]"> (${escapeHtml(it.noHpSeller)})</span>` : ''}
+                   </div>
+                   ${
+                     sellerWaHref
+                       ? `<a
+                            href="${escapeHtml(sellerWaHref)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="seller-wa-link shrink-0"
+                            title="Chat WA Seller (${escapeHtml(it.noHpSeller)})"
+                          >
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WA Seller</span>
+                          </a>`
+                       : ''
+                   }
+                 </div>`
+              : ''
+          }
 
           <div class="grid grid-cols-3 gap-2 py-1">
             <div class="text-left">
@@ -1863,7 +1951,7 @@
 
       const filtered = riwayatSearchQuery
         ? orders.filter((it) => {
-            const hay = `${it.nama} ${it.aplikasi} ${it.plan || ''} ${it.durasi || ''} ${it.noHp} ${formatDisplayDate(it.tanggal)}`.toLowerCase();
+            const hay = `${it.nama} ${it.namaSeller || ''} ${it.noHpSeller || ''} ${it.aplikasi} ${it.plan || ''} ${it.durasi || ''} ${it.noHp} ${formatDisplayDate(it.tanggal)}`.toLowerCase();
             return hay.includes(riwayatSearchQuery);
           })
         : orders;
@@ -1946,8 +2034,11 @@
         'Expired',
         'Status Orderan',
         'Nama Customer',
-        'Nomor HP',
-        'Link WA',
+        'Nomor HP Customer',
+        'Link WA Customer',
+        'Nama Seller',
+        'Nomor HP Seller',
+        'Link WA Seller',
         'Aplikasi',
         'Plan',
         'Durasi',
@@ -1980,6 +2071,9 @@
           `"${String(it.nama).replace(/"/g, '""')}"`,
           `"${String(it.noHp).replace(/"/g, '""')}"`,
           `"${String(it.waLink || buildWaLink(it.noHp)).replace(/"/g, '""')}"`,
+          `"${String(it.namaSeller || '-').replace(/"/g, '""')}"`,
+          `"${String(it.noHpSeller || '-').replace(/"/g, '""')}"`,
+          `"${String(it.sellerWaLink || buildWaLink(it.noHpSeller) || '-').replace(/"/g, '""')}"`,
           `"${String(it.aplikasi).replace(/"/g, '""')}"`,
           `"${String(it.plan || '-').replace(/"/g, '""')}"`,
           `"${String(it.durasi || '-').replace(/"/g, '""')}"`,

@@ -247,27 +247,6 @@
       border-color: rgba(181, 172, 143, 0.72);
     }
 
-    .download-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: 999px;
-      background-color: transparent;
-      border: 1.5px solid transparent;
-      color: var(--cendre-blue);
-      cursor: pointer;
-      transition: all 0.18s ease;
-      font-size: 0.95rem;
-    }
-
-    .download-nav-btn:hover {
-      color: var(--cendre-dark);
-      background-color: rgba(145, 193, 232, 0.22);
-    }
-
     /* Tab Panel Container */
     .tab-panel {
       width: 100%;
@@ -644,6 +623,12 @@
     }
     .status-badge-btn:hover { filter: brightness(0.95); }
     .status-badge-btn:active { transform: scale(0.96); }
+
+    .badge-order-static {
+      cursor: default;
+    }
+    .badge-order-static:hover { filter: none; }
+    .badge-order-static:active { transform: none; }
 
     .badge-garansi-aktif {
       background-color: #eef4ea;
@@ -1214,13 +1199,12 @@
             </div>
 
             <div class="flex flex-col gap-2 w-full mb-3">
-              <!-- Total Orderan (no period badge inside) -->
               <div class="stat-card">
                 <span class="stat-label">TOTAL ORDERAN</span>
                 <span id="statTotalOrder" class="stat-value">0 Order</span>
               </div>
 
-              <!-- Status Orderan -->
+              <!-- Status Orderan (Otomatis berdasarkan durasi) -->
               <div>
                 <div class="rekapan-sub-label">Status Orderan</div>
                 <div class="grid grid-cols-2 gap-2.5 w-full">
@@ -1387,6 +1371,52 @@
         return isoDate;
       }
       return `${day} ${months[monthIndex]} ${year}`;
+    }
+
+    function getExpiryDateIso(startIso, durasiStr) {
+      if (!startIso) return '';
+      const d = String(durasiStr || '').toLowerCase().trim();
+      if (d === 'lifetime') return '9999-12-31';
+
+      const parts = String(startIso).split('-');
+      if (parts.length !== 3) return '';
+      const dateObj = new Date(
+        parseInt(parts[0], 10),
+        parseInt(parts[1], 10) - 1,
+        parseInt(parts[2], 10)
+      );
+      if (isNaN(dateObj.getTime())) return '';
+
+      const num = parseInt(d, 10);
+      if (isNaN(num)) return '';
+
+      if (d.includes('hari')) {
+        dateObj.setDate(dateObj.getDate() + num);
+      } else if (d.includes('bulan')) {
+        dateObj.setMonth(dateObj.getMonth() + num);
+      } else if (d.includes('tahun')) {
+        dateObj.setFullYear(dateObj.getFullYear() + num);
+      } else {
+        return '';
+      }
+
+      const yyyy = dateObj.getFullYear();
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function isOrderActiveByDuration(order) {
+      const expiryIso = getExpiryDateIso(order.tanggal, order.durasi);
+      if (!expiryIso) {
+        return order.statusGaransi !== 'Tidak Aktif' && order.statusGaransi !== 'Garansi Hangus';
+      }
+      const now = new Date();
+      const todayIso =
+        `${now.getFullYear()}-` +
+        `${String(now.getMonth() + 1).padStart(2, '0')}-` +
+        `${String(now.getDate()).padStart(2, '0')}`;
+      return todayIso <= expiryIso;
     }
 
     function setTodayDate() {
@@ -1696,6 +1726,19 @@
 
     function renderOrderCardHtml(it) {
       const waHref = it.waLink || buildWaLink(it.noHp);
+      const orderIsActive = isOrderActiveByDuration(it);
+      const orderStatusLabel = orderIsActive ? 'Aktif' : 'Tidak Aktif';
+      const orderStatusClass = orderIsActive ? 'badge-garansi-aktif' : 'badge-garansi-hangus';
+      const orderStatusIcon = orderIsActive ? 'fa-circle-check' : 'fa-circle-xmark';
+
+      const expiryIso = getExpiryDateIso(it.tanggal, it.durasi);
+      const expiryLabel =
+        expiryIso === '9999-12-31'
+          ? 'Lifetime'
+          : expiryIso
+            ? formatDisplayDate(expiryIso)
+            : '';
+
       const garansiStatus =
         it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
           ? 'Tidak Aktif'
@@ -1718,7 +1761,9 @@
             <div class="min-w-0">
               <div class="font-bold text-[#234963] text-[17px] leading-tight truncate">${escapeHtml(it.nama)}</div>
               <div class="text-[13.5px] text-[#A12252] font-semibold leading-snug mt-0.5">${escapeHtml(appMeta)}</div>
-              <div class="text-[13px] text-[#7a725a] font-medium leading-snug">${escapeHtml(formatDisplayDate(it.tanggal))}</div>
+              <div class="text-[13px] text-[#7a725a] font-medium leading-snug">
+                ${escapeHtml(formatDisplayDate(it.tanggal))}${expiryLabel ? ` &rarr; Expired: <span class="${orderIsActive ? 'text-[#4f6328]' : 'text-[#8c1d40]'} font-semibold">${escapeHtml(expiryLabel)}</span>` : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${
@@ -1763,6 +1808,13 @@
           </div>
 
           <div class="status-badge-row pt-0.5">
+            <span
+              class="status-badge-btn badge-order-static ${orderStatusClass}"
+              title="Otomatis berdasarkan durasi order"
+            >
+              <i class="fa-solid ${orderStatusIcon}"></i>
+              <span>Order: ${escapeHtml(orderStatusLabel)}</span>
+            </span>
             <button
               type="button"
               class="status-badge-btn ${garansiClass}"
@@ -1770,7 +1822,7 @@
               title="Klik untuk ganti status garansi"
             >
               <i class="fa-solid ${garansiIcon}"></i>
-              <span>${escapeHtml(garansiStatus)}</span>
+              <span>Garansi: ${escapeHtml(garansiStatus)}</span>
             </button>
             <button
               type="button"
@@ -1779,7 +1831,7 @@
               title="Klik untuk ganti status renewal"
             >
               <i class="fa-solid fa-rotate"></i>
-              <span>${escapeHtml(renewalStatus)}</span>
+              <span>Renewal: ${escapeHtml(renewalStatus)}</span>
             </button>
           </div>
 
@@ -1857,12 +1909,16 @@
       const totalModal = filteredOrders.reduce((sum, it) => sum + (Number(it.modal) || 0), 0);
       const totalProfit = totalOmzet - totalModal;
 
-      const countAktif = filteredOrders.filter(
+      // Status Orderan (Otomatis berdasarkan durasi habis)
+      const countAktif = filteredOrders.filter((it) => isOrderActiveByDuration(it)).length;
+      const countTidakAktif = totalOrder - countAktif;
+
+      // Status Garansi (Manual via badge)
+      const countGaransiAktif = filteredOrders.filter(
         (it) => it.statusGaransi !== 'Tidak Aktif' && it.statusGaransi !== 'Garansi Hangus'
       ).length;
-      const countTidakAktif = filteredOrders.filter(
-        (it) => it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
-      ).length;
+      const countGaransiHangus = totalOrder - countGaransiAktif;
+
       const countAdaRenewal = filteredOrders.filter((it) => it.statusRenewal === 'Ada').length;
       const countTidakRenewal = totalOrder - countAdaRenewal;
 
@@ -1870,8 +1926,8 @@
 
       document.getElementById('statAktif').textContent = String(countAktif);
       document.getElementById('statTidakAktif').textContent = String(countTidakAktif);
-      document.getElementById('statGaransiAktif').textContent = String(countAktif);
-      document.getElementById('statGaransiHangus').textContent = String(countTidakAktif);
+      document.getElementById('statGaransiAktif').textContent = String(countGaransiAktif);
+      document.getElementById('statGaransiHangus').textContent = String(countGaransiHangus);
       document.getElementById('statAdaRenewal').textContent = String(countAdaRenewal);
       document.getElementById('statTidakRenewal').textContent = String(countTidakRenewal);
 
@@ -1887,6 +1943,8 @@
     function downloadCSV() {
       const rows = [[
         'Tanggal',
+        'Expired',
+        'Status Orderan',
         'Nama Customer',
         'Nomor HP',
         'Link WA',
@@ -1902,6 +1960,14 @@
       ]];
 
       orders.forEach((it) => {
+        const expiryIso = getExpiryDateIso(it.tanggal, it.durasi);
+        const expiryDisplay =
+          expiryIso === '9999-12-31'
+            ? 'Lifetime'
+            : expiryIso
+              ? formatDisplayDate(expiryIso)
+              : '-';
+        const orderStatusCsv = isOrderActiveByDuration(it) ? 'Aktif' : 'Tidak Aktif';
         const renewalDisplay = it.renewalDate ? formatDisplayDate(it.renewalDate) : '-';
         const garansiCsv =
           it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
@@ -1909,6 +1975,8 @@
             : 'Aktif';
         rows.push([
           `"${String(formatDisplayDate(it.tanggal)).replace(/"/g, '""')}"`,
+          `"${String(expiryDisplay).replace(/"/g, '""')}"`,
+          `"${String(orderStatusCsv).replace(/"/g, '""')}"`,
           `"${String(it.nama).replace(/"/g, '""')}"`,
           `"${String(it.noHp).replace(/"/g, '""')}"`,
           `"${String(it.waLink || buildWaLink(it.noHp)).replace(/"/g, '""')}"`,

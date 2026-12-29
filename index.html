@@ -91,22 +91,6 @@
       overflow-y: auto;
     }
 
-    /* Subtle Tropical Corner Sway */
-    @keyframes swayPalm {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(2deg); }
-    }
-
-    .animate-palm-left {
-      transform-origin: top left;
-      animation: swayPalm 6s ease-in-out infinite;
-    }
-
-    .animate-palm-right {
-      transform-origin: top right;
-      animation: swayPalm 6.5s ease-in-out infinite reverse;
-    }
-
     /* Main Storefront Container with Cendre Blue Vertical Stripes */
     .storefront-container {
       width: 100%;
@@ -802,20 +786,6 @@
   </style>
 </head>
 <body>
-  <!-- Subtle Tropical Palm Leaves in Background Corners (Desktop Only) -->
-  <div class="fixed top-0 left-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-left" aria-hidden="true">
-    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
-      <path d="M-10 -10 C45 10, 95 45, 145 110 C95 85, 55 70, 5 65 C35 45, 25 20, -10 -10 Z" fill="#576630" />
-      <path d="M-15 15 C30 40, 65 80, 95 145 C55 110, 25 85, -15 75 Z" fill="#6f823f" />
-    </svg>
-  </div>
-  <div class="fixed top-0 right-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-right" aria-hidden="true">
-    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
-      <path d="M190 -10 C135 10, 85 45, 35 110 C85 85, 125 70, 175 65 C145 45, 155 20, 190 -10 Z" fill="#576630" />
-      <path d="M195 15 C150 40, 115 80, 85 145 C125 110, 155 85, 195 75 Z" fill="#6f823f" />
-    </svg>
-  </div>
-
   <!-- MAIN STOREFRONT CONTAINER -->
   <main class="storefront-container">
     <!-- Top Cherries Jubilee Plaque ("REKAPAN TOKO OCHY") -->
@@ -1305,6 +1275,36 @@
               <span class="split-btn-icon"><i class="fa-solid fa-download"></i></span>
               <span class="split-btn-label">Unduh Rekapan CSV</span>
             </button>
+
+            <!-- Backup & Restore JSON (Simpan Permanen & Pindah HP) -->
+            <div class="grid grid-cols-2 gap-2.5 w-full mt-2.5">
+              <button
+                type="button"
+                onclick="backupDataJSON()"
+                class="flex items-center justify-center gap-1.5 h-[38px] rounded-[10px] border-[1.5px] border-[#2d6a8e] bg-[#eff6fa] hover:bg-[#dfeef7] text-[#234963] font-semibold text-[0.82rem] cursor-pointer transition"
+              >
+                <i class="fa-solid fa-cloud-arrow-down text-[#2d6a8e]"></i>
+                <span>Backup Data</span>
+              </button>
+              <button
+                type="button"
+                onclick="triggerRestoreJSON()"
+                class="flex items-center justify-center gap-1.5 h-[38px] rounded-[10px] border-[1.5px] border-[#576630] bg-[#eef4ea] hover:bg-[#ddebd3] text-[#37421d] font-semibold text-[0.82rem] cursor-pointer transition"
+              >
+                <i class="fa-solid fa-cloud-arrow-up text-[#576630]"></i>
+                <span>Restore Data</span>
+              </button>
+              <input
+                id="restoreFileInput"
+                type="file"
+                accept=".json,application/json"
+                class="hidden"
+                onchange="handleRestoreJSON(event)"
+              />
+            </div>
+            <p class="text-[11px] text-[#7a725a] text-center mt-1.5 leading-snug">
+              Simpan file backup (.json) ke Google Drive agar data aman selamanya & bisa dipindah ke HP lain.
+            </p>
 
             <!-- Daftar Renewal -->
             <div class="section-header sub-header">
@@ -2097,6 +2097,58 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('CSV berhasil diunduh!');
+    }
+
+    function backupDataJSON() {
+      if (!Array.isArray(orders) || orders.length === 0) {
+        showToast('Belum ada data untuk di-backup.', true);
+        return;
+      }
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const jsonStr = JSON.stringify(orders, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.setAttribute('href', url);
+      a.setAttribute('download', `backup-toko-ochy-${yyyy}-${mm}-${dd}.json`);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup berhasil diunduh!');
+    }
+
+    function triggerRestoreJSON() {
+      const input = document.getElementById('restoreFileInput');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    function handleRestoreJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) {
+            showToast('Format file backup tidak valid!', true);
+            return;
+          }
+          orders = parsed;
+          persistOrders();
+          renderRiwayat();
+          renderRekapan();
+          showToast(`Restore berhasil! (${orders.length} orderan)`);
+        } catch (err) {
+          showToast('Gagal membaca file backup!', true);
+        }
+      };
+      reader.readAsText(file);
     }
 
     // Initialize on load

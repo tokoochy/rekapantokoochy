@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#2d6a8e">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (Preconnect & Preload for zero-blocking render) -->
+  <!-- Google Fonts: Fredoka -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -186,11 +186,11 @@
       width: 100%;
       background-color: var(--cream-bg);
       border-bottom: 1.8px dashed var(--travertine);
-      padding: 10px 12px;
+      padding: 10px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       position: relative;
       z-index: 30;
     }
@@ -201,12 +201,12 @@
       justify-content: center;
       flex: 0 1 auto;
       font-weight: 600;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       color: var(--cendre-blue);
       background: transparent;
       border: 1.5px solid transparent;
       cursor: pointer;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       transition: all 0.18s ease;
       white-space: nowrap;
@@ -215,8 +215,8 @@
 
     @media (max-width: 420px) {
       .tab-btn {
-        font-size: 0.96rem;
-        padding: 5px 10px;
+        font-size: 0.94rem;
+        padding: 5px 9px;
       }
     }
 
@@ -563,13 +563,6 @@
     .btn-forest .split-btn-icon { color: var(--deathworld-forest); }
     .btn-forest .split-btn-label { background-color: var(--deathworld-forest); }
 
-    .btn-cherry {
-      border-color: var(--cherries-dark);
-      box-shadow: 0 4px 12px rgba(161, 34, 82, 0.24);
-    }
-    .btn-cherry .split-btn-icon { color: var(--cherries-jubilee); }
-    .btn-cherry .split-btn-label { background-color: var(--cherries-jubilee); }
-
     /* Order History Card */
     .order-item-card {
       background-color: #ffffff;
@@ -815,11 +808,38 @@
     <section class="folder-area">
       <div class="unified-card-shell">
         <div class="unified-card-inner">
-          <!-- Navigation Tab Bar -->
+          <!-- Navigation Tab Bar with Backup & Restore Icon Buttons -->
           <nav class="symmetrical-tab-bar" aria-label="Main navigation tabs">
             <button type="button" class="tab-btn active" data-tab="input" onclick="switchTab('input')">input</button>
             <button type="button" class="tab-btn" data-tab="riwayat" onclick="switchTab('riwayat')">riwayat</button>
             <button type="button" class="tab-btn" data-tab="rekapan" onclick="switchTab('rekapan')">rekapan</button>
+            <div class="flex items-center gap-1.5 ml-1 shrink-0">
+              <button
+                type="button"
+                onclick="backupDataJSON()"
+                class="round-action-btn w-8 h-8 rounded-full border-[1.5px] border-[#2d6a8e] bg-[#eff6fa] hover:bg-[#dfeef7] text-[#2d6a8e] text-xs cursor-pointer transition"
+                title="Backup Data (.json)"
+                aria-label="Backup Data"
+              >
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+              </button>
+              <button
+                type="button"
+                onclick="triggerRestoreJSON()"
+                class="round-action-btn w-8 h-8 rounded-full border-[1.5px] border-[#576630] bg-[#eef4ea] hover:bg-[#ddebd3] text-[#576630] text-xs cursor-pointer transition"
+                title="Restore Data (.json)"
+                aria-label="Restore Data"
+              >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </button>
+              <input
+                id="restoreFileInput"
+                type="file"
+                accept=".json,application/json"
+                class="hidden"
+                onchange="handleRestoreJSON(event)"
+              />
+            </div>
           </nav>
 
           <!-- TAB 1: INPUT ORDERAN BARU -->
@@ -879,7 +899,7 @@
                 />
               </div>
 
-              <!-- 4. Nama Seller & Nomor HP Seller (Reseller / Garansi) -->
+              <!-- 4. Nama Seller & Nomor HP Seller -->
               <div class="grid grid-cols-2 gap-2.5 w-full">
                 <div class="w-full min-w-0">
                   <label for="inputNamaSeller" class="form-label">Nama Seller</label>
@@ -1270,41 +1290,6 @@
                 </div>
               </div>
             </div>
-
-            <button type="button" onclick="downloadCSV()" class="split-btn btn-cherry">
-              <span class="split-btn-icon"><i class="fa-solid fa-download"></i></span>
-              <span class="split-btn-label">Unduh Rekapan CSV</span>
-            </button>
-
-            <!-- Backup & Restore JSON (Simpan Permanen & Pindah HP) -->
-            <div class="grid grid-cols-2 gap-2.5 w-full mt-2.5">
-              <button
-                type="button"
-                onclick="backupDataJSON()"
-                class="flex items-center justify-center gap-1.5 h-[38px] rounded-[10px] border-[1.5px] border-[#2d6a8e] bg-[#eff6fa] hover:bg-[#dfeef7] text-[#234963] font-semibold text-[0.82rem] cursor-pointer transition"
-              >
-                <i class="fa-solid fa-cloud-arrow-down text-[#2d6a8e]"></i>
-                <span>Backup Data</span>
-              </button>
-              <button
-                type="button"
-                onclick="triggerRestoreJSON()"
-                class="flex items-center justify-center gap-1.5 h-[38px] rounded-[10px] border-[1.5px] border-[#576630] bg-[#eef4ea] hover:bg-[#ddebd3] text-[#37421d] font-semibold text-[0.82rem] cursor-pointer transition"
-              >
-                <i class="fa-solid fa-cloud-arrow-up text-[#576630]"></i>
-                <span>Restore Data</span>
-              </button>
-              <input
-                id="restoreFileInput"
-                type="file"
-                accept=".json,application/json"
-                class="hidden"
-                onchange="handleRestoreJSON(event)"
-              />
-            </div>
-            <p class="text-[11px] text-[#7a725a] text-center mt-1.5 leading-snug">
-              Simpan file backup (.json) ke Google Drive agar data aman selamanya & bisa dipindah ke HP lain.
-            </p>
 
             <!-- Daftar Renewal -->
             <div class="section-header sub-header">
@@ -2026,77 +2011,6 @@
       profitEl.style.color = '#4f6328';
 
       renderDaftarRenewal();
-    }
-
-    function downloadCSV() {
-      const rows = [[
-        'Tanggal',
-        'Expired',
-        'Status Orderan',
-        'Nama Customer',
-        'Nomor HP Customer',
-        'Link WA Customer',
-        'Nama Seller',
-        'Nomor HP Seller',
-        'Link WA Seller',
-        'Aplikasi',
-        'Plan',
-        'Durasi',
-        'Harga Jual',
-        'Modal',
-        'Profit',
-        'Status Garansi',
-        'Status Renewal',
-        'Tanggal Renewal'
-      ]];
-
-      orders.forEach((it) => {
-        const expiryIso = getExpiryDateIso(it.tanggal, it.durasi);
-        const expiryDisplay =
-          expiryIso === '9999-12-31'
-            ? 'Lifetime'
-            : expiryIso
-              ? formatDisplayDate(expiryIso)
-              : '-';
-        const orderStatusCsv = isOrderActiveByDuration(it) ? 'Aktif' : 'Tidak Aktif';
-        const renewalDisplay = it.renewalDate ? formatDisplayDate(it.renewalDate) : '-';
-        const garansiCsv =
-          it.statusGaransi === 'Tidak Aktif' || it.statusGaransi === 'Garansi Hangus'
-            ? 'Tidak Aktif'
-            : 'Aktif';
-        rows.push([
-          `"${String(formatDisplayDate(it.tanggal)).replace(/"/g, '""')}"`,
-          `"${String(expiryDisplay).replace(/"/g, '""')}"`,
-          `"${String(orderStatusCsv).replace(/"/g, '""')}"`,
-          `"${String(it.nama).replace(/"/g, '""')}"`,
-          `"${String(it.noHp).replace(/"/g, '""')}"`,
-          `"${String(it.waLink || buildWaLink(it.noHp)).replace(/"/g, '""')}"`,
-          `"${String(it.namaSeller || '-').replace(/"/g, '""')}"`,
-          `"${String(it.noHpSeller || '-').replace(/"/g, '""')}"`,
-          `"${String(it.sellerWaLink || buildWaLink(it.noHpSeller) || '-').replace(/"/g, '""')}"`,
-          `"${String(it.aplikasi).replace(/"/g, '""')}"`,
-          `"${String(it.plan || '-').replace(/"/g, '""')}"`,
-          `"${String(it.durasi || '-').replace(/"/g, '""')}"`,
-          it.hargaJual,
-          it.modal,
-          it.profit,
-          `"${String(garansiCsv).replace(/"/g, '""')}"`,
-          `"${String(it.statusRenewal === 'Ada' ? 'Ada' : 'Tidak Ada').replace(/"/g, '""')}"`,
-          `"${String(renewalDisplay).replace(/"/g, '""')}"`
-        ]);
-      });
-
-      const csvContent = rows.map((r) => r.join(',')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.setAttribute('href', url);
-      a.setAttribute('download', 'rekapan-toko-ochy.csv');
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('CSV berhasil diunduh!');
     }
 
     function backupDataJSON() {
